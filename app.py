@@ -36,3 +36,19 @@ if question:
 
         st.subheader("Best chunk found:")
         st.write(chunks[best_index])
+        client = Groq(api_key=st.secrets["GROQ_API_KEY"])
+
+        prompt = f"""Answer using only this context. If answer is not inside,I didn't know.
+
+Context: {chunks[best_index]}
+
+Question: {question}
+"""
+
+        response = client.chat.completions.create(
+            model="llama-3.1-8b-instant",
+            messages=[{"role": "user", "content": prompt}]
+        )
+
+        st.subheader("AI Answer:")
+        st.write(response.choices[0].message.content)
