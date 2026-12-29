@@ -8,7 +8,7 @@ question = st.text_input("Ask question, e.g. What algorithm?")
 
 if text:
     chunks = []
-    for i in range(0, len(text), 300):
+    for i in range(0, len(text), 250):
         chunks.append(text[i:i+300])
 
     st.success(f"Loaded {len(text)} characters, {len(chunks)} chunks")
