@@ -21,7 +21,7 @@ if text:
 
     st.success(f"Loaded {len(text)} characters, {len(chunks)} chunks")
 
-       if question:
+if question:
         chunk_vectors = model.encode(chunks)
         question_vector = model.encode([question])
 
