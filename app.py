@@ -21,13 +21,16 @@ if text:
 
     st.success(f"Loaded {len(text)} characters, {len(chunks)} chunks")
 
-    if question:
+       if question:
         chunk_vectors = model.encode(chunks)
         question_vector = model.encode([question])
 
         scores = cosine_similarity(question_vector, chunk_vectors)[0]
         best_index = scores.argmax()
 
+        st.subheader("All chunk scores:")
+        for number, score in enumerate(scores):
+            st.write(f"Chunk {number + 1}: {score:.2f}")
+
         st.subheader("Best chunk found:")
-        st.write(f"Score: {scores[best_index]:.2f}")
         st.write(chunks[best_index])
