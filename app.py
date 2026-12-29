@@ -16,8 +16,8 @@ question = st.text_input("Ask question, e.g. which ML method?")
 
 if text:
     chunks = []
-    for i in range(0, len(text), 250):
-        chunks.append(text[i:i+300])
+    for i in range(0, len(text), 120):
+        chunks.append(text[i:i+150])
 
     st.success(f"Loaded {len(text)} characters, {len(chunks)} chunks")
 
