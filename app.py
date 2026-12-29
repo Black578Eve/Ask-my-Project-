@@ -1,0 +1,33 @@
+import streamlit as st
+from sentence_transformers import SentenceTransformer
+from sklearn.metrics.pairwise import cosine_similarity
+
+st.title("Ask My Projects")
+st.write("Paste your README, then ask question")
+
+@st.cache_resource
+def load_model():
+    return SentenceTransformer("all-MiniLM-L6-v2")
+
+model = load_model()
+
+text = st.text_area("Paste README here", height=200)
+question = st.text_input("Ask question, e.g. which ML method?")
+
+if text:
+    chunks = []
+    for i in range(0, len(text), 250):
+        chunks.append(text[i:i+300])
+
+    st.success(f"Loaded {len(text)} characters, {len(chunks)} chunks")
+
+    if question:
+        chunk_vectors = model.encode(chunks)
+        question_vector = model.encode([question])
+
+        scores = cosine_similarity(question_vector, chunk_vectors)[0]
+        best_index = scores.argmax()
+
+        st.subheader("Best chunk found:")
+        st.write(f"Score: {scores[best_index]:.2f}")
+        st.write(chunks[best_index])
